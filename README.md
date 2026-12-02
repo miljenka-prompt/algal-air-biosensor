@@ -1,188 +1,113 @@
+# Algal Air-Quality Biosensor: an open, low-cost prototype
 
-
-## ⚠️ Disclaimer: Experimental Code Advisory / Napomena: Savjet o eksperimentalnom kodu
-
-**ENGLISH**  
-This repository contains experimental code generated through iterative interaction with large language models (LLMs), in a process informally referred to as "vibe coding." Although care has been taken to structure and annotate the code for clarity, it may contain errors, hallucinated dependencies, or syntactic inconsistencies. The code should be treated as **a conceptual and exploratory artifact**, not as production-ready software.  
-Technical review and independent validation are **strongly recommended** before reuse or integration in other systems.  
-This project is shared in the spirit of open scientific exploration and collaboration.
-
-**CROATIAN / HRVATSKI**  
-Ovo spremište sadrži eksperimentalni kod generiran kroz iterativnu interakciju s modelima temeljenima na velikim jezičnim modelima (LLM), u procesu koji se neformalno naziva "vibe kodiranje". Iako je uložen trud u strukturiranje i komentiranje koda radi jasnoće, on može sadržavati pogreške, halucinirane ovisnosti ili sintaktičke nedosljednosti. Kod se treba smatrati **konceptualnim i istraživačkim artefaktom**, a ne softverom spremnim za produkcijsku upotrebu.  
-Preporučuje se **stručna revizija i neovisna validacija** prije ponovne upotrebe ili integracije u druge sustave.  
-Projekt se dijeli u duhu otvorenog znanstvenog istraživanja i suradnje.
-
-
-# ai-quantum-bio-sustainability-innovation
-QBioSys: open-source prototype with quantum computing, AI, and bio-feedback. Created via prompting and intuition. Explores creative, ethical, sustainable solutions for climate, resources, and AI safety. Experimental, untested, for inspiration only.
-
-# 🌱 QBioSys: Hybrid Quantum-Bio-AI Framework
-
-**Author:** Miljenka Ćurković  
-**Date:** June 2025  
-**License:** MIT
+**Status:** concept and prototype design. No hardware has been built and no measurements exist yet.
+**Author:** Miljenka Ćurković (Špajza Liminal Institute, Zagreb) · ORCID [0009-0000-8662-0515](https://orcid.org/0009-0000-8662-0515)
+**Licence:** code under [PolyForm Noncommercial 1.0.0](LICENSE); documentation and hardware designs under [CC BY-NC-SA 4.0](LICENSE-docs). Commercial use requires a separate licence from the author: miljenkacurkovic@gmail.com
 
 ---
 
-## Purpose and Scope
+## The idea
 
-**QBioSys** is an innovative open-source prototype that integrates quantum computing, artificial intelligence, and biological feedback mechanisms. Its mission is to enable sustainable, ethical, and highly efficient computational solutions for complex challenges such as climate modeling, resource optimization, and AI safety.
+Living microalgae react to polluted air. When harmful gases or particles dissolve into the water they live in, their photosynthesis comes under stress, and the way their chlorophyll glows under blue light changes.
 
-- Accelerate climate simulations using quantum algorithms
-- Incorporate biological sensors as natural feedback controllers
-- Implement distributed, transparent ethical frameworks for AI
-- Support research, prototyping, and real-world applications
+This project aims to build a **cheap, open device** that bubbles outdoor air through a small culture of the green alga *Chlorella*, measures that glow, and compares it with an identical culture breathing filtered air. The difference between the two is a **biological signal of how toxic the air is to living cells**, a measure that complements, but does not replace, chemical sensors.
 
----
+## Why
 
-## Abstract
+- Official air-quality stations measure individual pollutants accurately, but they are few, expensive and far from many neighbourhoods.
+- Cheap chemical sensors tell you *how much* of a gas is present, not *how harmful* the mix is to living things.
+- Algae and lichens have been used as indicators of air quality for decades, and algal biosensors for airborne toxic compounds exist in research (see Related work). What is still missing is an **open, low-cost, networked version** that citizens, schools and neighbourhood groups can build and run themselves.
 
-QBioSys proposes a revolutionary framework for integrating quantum computing, AI, and biological systems to address key challenges in climate modeling, AI ethics, and resource optimization. The framework combines:
-- **Quantum algorithms** for rapid processing of complex simulations
-- **Biological sensors** as natural regulatory feedback loops
-- **Ethical frameworks** based on distributed stochastic logic
+## How it works
 
----
+```
+outdoor air ──► pump ──► culture chamber A (Chlorella) ──► fluorescence reading A
+                 │
+                 └──► filter (HEPA + activated carbon) ──► culture chamber B (control) ──► fluorescence reading B
 
-## Disclaimer
-
-All projects on this profile, including QBioSys, are prototypes developed primarily through advanced prompting techniques and intuitive vibe coding, without deep technical expertise or formal testing.  
-They serve as compelling illustrations of how high-quality prompting and creative intuitive coding can generate innovative and potentially impactful solutions to complex problems, such as climate change prediction.
-
-**Users should consider these projects experimental and untested. They are intended to inspire further research and development rather than serve as production-ready systems.**
-
----
-
-## Features
-
-- ⚛️ **Quantum Algorithms:** Fast, energy-efficient simulation and optimization
-- 🧬 **Biological Feedback:** Integration with biosensors and biological data
-- 🤖 **AI Ethics:** Distributed, DAO-based ethical decision-making
-- 🌍 **Sustainability:** Designed for climate resilience and resource efficiency
-
----
-
-## Quick Start
-
-1. **Clone the repository:**
-    ```
-    git clone https://github.com/yourusername/QBioSys.git
-    cd QBioSys
-
-
-    Here's the **minimal yet complete code integration** for your GitHub README, with clear explanations:
-
----
-
-### Code Implementation
-```python
-# QBioSys Prototype: Quantum-Bio-AI with DAO Governance
-from qiskit import QuantumCircuit, Aer, execute
-import numpy as np
-import random
-
-# 🌿 Biosensor Simulation
-class BiosensorAPI:
-    @staticmethod
-    def get_ph_level():
-        """Mock pH sensor data (6.0-8.0 range)"""
-        return random.uniform(6.0, 8.0)
-
-# ⚛️ Quantum Optimization
-def quantum_optimize(ph):
-    """1-qubit circuit with bio-feedback"""
-    qc = QuantumCircuit(1)
-    qc.ry(ph * 0.2 * np.pi, 0)  # pH-adjusted rotation
-    result = execute(qc, Aer.get_backend('statevector_simulator')).result()
-    return np.abs(result.get_statevector()[0]) ** 2 * 100  # Resource %
-
-# 🏛️ DAO Governance (Simplified)
-class QBioSysDAO:
-    def __init__(self):
-        self.proposals = []
-    
-    def vote(self, approve: bool):
-        """Single-vote mock DAO"""
-        return "APPROVED" if approve else "REJECTED"
-
-# 🚀 Demo Execution
-if __name__ == "__main__":
-    bio_data = {"ph": BiosensorAPI.get_ph_level()}
-    allocation = quantum_optimize(bio_data["ph"])
-    dao_decision = QBioSysDAO().vote(allocation > 30)
-    print(f"Allocation: {allocation:.1f}% | DAO: {dao_decision}")
+signal = change in A relative to B, over time
 ```
 
-**Key Components:**
-1. **Biosensor Mock** - Simulates pH data (replace with real API calls)
-2. **Quantum Core** - 1-qubit circuit dynamically adjusted by sensor data
-3. **DAO Logic** - Basic approval mechanism for resource allocation
+1. **Two identical chambers** with the same *Chlorella* culture, light and temperature.
+2. **Chamber A** receives outdoor air; **chamber B** receives the same air after filtering.
+3. A **blue LED** (about 450–470 nm) excites the chlorophyll; a **photodiode behind a red long-pass filter** (about 680 nm) measures the emitted fluorescence.
+4. Readings are taken at regular intervals. A sustained drop or shift in chamber A, not seen in chamber B, indicates stress caused by the air.
+5. The control chamber is essential: it separates the effect of the air from changes caused by temperature, light, nutrients or the ageing of the culture.
 
-**Expandable Architecture:**
-- Add more qubits with `QuantumCircuit(2)`
-- Integrate real sensors via `requests.get()`
-- Extend DAO with `web3.py` for blockchain
+## Hardware (first draft)
 
+| Part | Purpose |
+| --- | --- |
+| ESP32 microcontroller | Reads sensors, controls LEDs, sends data over Wi-Fi |
+| 2 small transparent chambers | *Chlorella* cultures A and B |
+| Aquarium air pump + flow splitter | Delivers air to both chambers |
+| HEPA + activated-carbon filter | Cleans air for control chamber B |
+| Blue LEDs (450–470 nm) | Fluorescence excitation |
+| Photodiodes with red long-pass filters | Fluorescence detection |
+| White or warm LED panel on a timer | Growth light |
+| Temperature sensor (e.g. DS18B20) | Logs temperature for both chambers |
+| Optional: cheap gas / PM sensor | Side-by-side comparison with chemical readings |
 
-### Why This Works:
-1. **Clean Integration** - Maintains all key concepts from your original code
-2. **Zero Dependencies** - Only requires `qiskit` and `numpy`
-3. **Clear Pathways** - Comments show where to add real-world components
+The fluorescence measured this way is a **relative** signal. Laboratory instruments (PAM fluorometers) measure photosynthetic efficiency more precisely; this prototype trades precision for low cost and openness.
 
+## Software
 
-    ```
-2. **Install requirements:**
-    ```
-    pip install -r requirements.txt
-    ```
-3. **Run a demo:**
-    ```
-    python src/demo.py
-    ```
+The monitoring skeleton in [`monitor.py`](monitor.py) (Python, using `numpy` and `pandas`) is the starting point:
 
----
+- sensor classes with a hardware interface (`read_raw_value`) ready for real readings;
+- thresholds and alerts;
+- trend analysis over time;
+- local storage in SQLite.
 
-## Example Code
+Run the simulated demo with `python monitor.py`. All sensors are currently simulated.
 
-LICENCE
+To be added:
 
-# Project Repository
+- the A/B differential calculation and baseline correction;
+- ESP32 firmware to send readings;
+- comparison with public air-quality data for calibration.
 
-Welcome to my GitHub repository!  
-This repository hosts a collection of my personal and collaborative projects, including code, documentation, research, and creative work related to AI, quantum theory, climate science, and interdisciplinary innovation.
+## Calibration and validation
 
-## About
+- Place the device next to an official monitoring station (in Zagreb, for example, a station of the national air-quality network) and compare its signal with measured NO₂, SO₂, O₃ and PM values over weeks.
+- Run controlled tests with known clean and polluted air where possible.
+- Report what the device responds to, and what it does not.
 
-Each project in this repository is the result of original research, creative exploration, and collaboration. The aim is to contribute to open, ethical, and human-centered technology, with a focus on transparency, empathy, and public good.
+## Limitations
 
-Limitations and technical notes
-see LIMITATIONS - TECHNICAL_NOTES
+- Algae respond to the **overall toxicity** of what dissolves into their water, not to one specific pollutant. The device cannot say *which* pollutant is present.
+- Responses are slow (hours rather than minutes) and depend on how well gases dissolve in water.
+- Cultures need care: nutrients, light, temperature, and periodic renewal.
+- Temperature and light changes can mimic pollution effects, which is why the control chamber is required.
+- This is a citizen-science and research prototype, **not** a certified or regulatory air-quality monitor.
 
+## Roadmap
 
-## Copyright & License
+1. **Bench test:** one chamber, LED and photodiode; confirm that fluorescence is stable under clean air.
+2. **A/B setup:** two chambers, filtered control; test day-to-day drift.
+3. **Outdoor pilot:** run next to an official station; compare signals.
+4. **Open release:** wiring diagrams, firmware, assembly guide and data.
 
-All code, documentation, and content in this repository are protected by copyright and intellectual property laws.  
-**Unless otherwise stated, all rights are reserved by the author (Miljenka Ćurković).**
+## Related work
 
-You may view, reference, and learn from the materials for non-commercial, educational, and research purposes.  
-**Any use, reproduction, modification, or redistribution of the code or content for commercial purposes, or without clear attribution, is strictly prohibited without prior written permission.**
+- Algal biosensor for rapid detection of volatile toxic compounds: [record](https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_18886519)
+- Biotoxicity of water-soluble species in PM2.5 assessed with *Chlorella*: [record](https://agris.fao.org/search/ar/records/65de15fd4c5aef494fd9c94c)
+- Algal biofilms on tree bark to monitor airborne pollutants: [record](https://agris.fao.org/search/en/records/65df2fcb4c5aef494fe0938c)
+- Contaminant-induced changes in chlorophyll fluorescence in an algal array: [PMC5872063](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5872063/)
+- Early patent on biological air-quality monitoring: [US 4092221](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4092221)
+- Lichens as long-established bioindicators of air quality (lichen biomonitoring is standardised in Europe)
 
-If you wish to use, adapt, or collaborate on any project, please contact me directly.
+## Repository structure
 
-## Ethical Guidelines
+- `README.md`: this document
+- `monitor.py`: monitoring skeleton (simulated sensors)
+- `LICENSE`, `LICENSE-docs`: licences
+- `archive/`: the earlier QBioSys experiment (2025), kept for the record
 
-This repository is committed to the principles of ethical technology, transparency, and respect for human rights.  
-- AI and code published here are intended to serve the common good, not private profit or harmful applications.
-- Any use of these materials must comply with ethical standards and applicable laws.
-- Projects that promote discrimination, surveillance, manipulation, or exploitation are strictly forbidden.
+## Contributing
 
-## Contact
+Ideas, critique and hardware experience are welcome, especially from people working in phycology, environmental monitoring or open hardware. Please open an issue.
 
-For collaboration, questions, or permissions, please reach out via GitHub issues or email:  
-**miljenka.qeit@proton.me**
+## AI contribution
 
----
-
-*Thank you for respecting these guidelines and contributing to a more open, ethical, and human-centered digital future.*
-
-
+This README was drafted with Claude (Anthropic), with review by Sol (GPT, OpenAI), under the author's direction. The author is responsible for the content.
